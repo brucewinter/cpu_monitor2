@@ -1,255 +1,169 @@
-# Enhanced CPU Monitor & App Restarter
+# CPU Monitor Android App
 
-A powerful Windows application for monitoring CPU usage of specific applications and automatically restarting them when CPU usage exceeds thresholds or when they crash.
+A powerful Android application for monitoring system resources and specific applications with email reporting capabilities.
 
 ## 🚀 Features
 
-- **Real-time CPU Monitoring**: Monitor multiple applications simultaneously with accurate CPU percentage readings
-- **Smart Process Detection**: Automatically detects processes by name, executable path, and running instances
-- **Automatic App Restart**: Restart applications when CPU usage exceeds configurable thresholds for a specified duration
-- **Auto-recovery**: Automatically restart crashed or terminated applications
-- **Configurable Delays**: 
-  - **Startup Delay**: Wait time before restarting apps (default: 3 seconds)
-  - **Monitoring Startup Delay**: Wait time before starting monitoring to allow CPU normalization (default: 10 seconds)
-  - **CPU Threshold Duration**: Time CPU must stay above threshold before restarting (default: 30 seconds)
-- **Process Discovery**: Automatically find executable paths for monitored applications
-- **Pause/Resume**: Pause monitoring without losing configuration
-- **Comprehensive Logging**: Detailed activity log with timestamps
-- **Modern UI**: Clean, dark-themed interface with intuitive controls
-- **Consolidated Codebase**: Single, well-organized file with type hints and clean code structure
+- **System-wide monitoring**: CPU usage, memory usage, and system statistics
+- **App-specific monitoring**: Track individual applications (like Home Assistant)
+- **Email reporting**: Automated email reports at configurable intervals (1-120 minutes)
+- **Real-time monitoring**: Background service with foreground notifications
+- **CPU history tracking**: Average and peak CPU usage over time
+- **Smart app detection**: Finds apps by partial name or full package name
+- **Modern Android support**: Works on Android 11+ with proper permissions
 
-## 📋 Requirements
+## 📱 Screenshots
 
-- Windows 10/11
-- Python 3.7+
-- Required Python packages (see `requirements.txt`)
+The app provides a clean interface for:
+- Configuring SMTP email settings
+- Setting monitoring intervals (1 minute for debugging, up to 2 hours)
+- Specifying which app to monitor
+- Viewing build version and compilation time
+- Testing email connectivity
 
-## 🔄 Recent Changes
+## 🛠️ Technical Details
 
-### Version 2.5 - Consolidated and Cleaned Codebase
-- **Code Consolidation**: Merged all versions into single `cpu_monitor_main.py` file
-- **Type Hints**: Added type annotations for better code readability and IDE support
-- **Clean Imports**: Removed unused imports and organized import statements
-- **Standardized Versioning**: Consistent version numbering across the codebase
-- **Simplified Structure**: Single main file with all functionality preserved
+### Architecture
+- **MainActivity**: UI and settings management
+- **MonitorService**: Background monitoring service
+- **SystemMonitor**: System resource collection
+- **EmailSender**: SMTP email functionality
 
-### Version 2.4 - Increased Height & Activity Log Visibility
-- **Increased Height**: Made app 20% taller (900x1152) to show more activity log
-- **Better Visibility**: All UI elements including activity log are now fully visible
-- **Improved Layout**: Better spacing and visibility for monitoring information
-- **Enhanced GPU Filtering**: More aggressive default filtering (0.5 = 50% of raw CPU) for better Task Manager accuracy
-- **Taller Interface**: Increased height to 900x800 to ensure all UI elements are visible
-- **Smart Auto-Start**: Only auto-starts if there are enabled apps to monitor
+### Key Technologies
+- **Java**: Core application logic
+- **Android Services**: Background monitoring
+- **JavaMail**: Email functionality
+- **ActivityManager**: System resource monitoring
+- **SharedPreferences**: Settings persistence
 
-### Version 2.2 - GPU Filtering & Improved CPU Accuracy
-- **GPU Filtering**: Configurable factor to filter out GPU-related CPU usage
-- **Improved CPU Accuracy**: More accurate CPU monitoring that better matches Task Manager
-- **Configurable Filtering**: Adjustable GPU filter factor (default: 0.5 = 50% of raw CPU)
-- **Taller Interface**: Increased height to 900x750 to show all UI elements
+### Permissions Required
+- `INTERNET`: Email sending
+- `ACCESS_NETWORK_STATE`: Network connectivity checks
+- `WAKE_LOCK`: Keep monitoring active
+- `FOREGROUND_SERVICE`: Background monitoring
+- `FOREGROUND_SERVICE_DATA_SYNC`: Data synchronization
+- `POST_NOTIFICATIONS`: Status notifications
+- `QUERY_ALL_PACKAGES`: App detection (Android 11+)
 
-### Version 2.1 - Compact UI & Version Display
-- **Compact Interface**: Reduced window size to 900x650 for better fit on smaller screens
-- **Version Display**: Clear version number shown in title and UI
-- **Optimized Layout**: Reduced padding and spacing for more efficient use of screen space
+## 📋 Setup Instructions
 
-### Version 2.0 - Enhanced CPU Monitoring
-- **CPU-Only Monitoring**: Now monitors CPU usage exclusively, excluding GPU usage
-- **Time-Based Thresholds**: CPU must exceed threshold for specified duration before restart
-- **Visual Status Indicators**: Clear warning states and countdown timers
-- **Enhanced UI**: New threshold duration setting with helpful tooltips
-- **Context Menu**: Right-click to reset threshold timers manually
-- **Error Filtering**: Option to filter out Reolink app error messages from console (while app is running)
+### Prerequisites
+- Android Studio
+- Android SDK (API level 21+)
+- Java 8 or higher
 
-## 🛠️ Installation
+### Building the App
 
-### Option 1: Quick Install (Recommended)
-
-1. **Download the repository**:
+1. **Clone the repository**:
    ```bash
-   git clone https://github.com/yourusername/cpu_monitor1.git
-   cd cpu_monitor1
+   git clone https://github.com/yourusername/cpu-monitor-android.git
+   cd cpu-monitor-android
    ```
 
-2. **Run the installer**:
-   ```bash
-   install.bat
-   ```
+2. **Open in Android Studio**:
+   - Launch Android Studio
+   - Open the project folder
+   - Wait for Gradle sync to complete
 
-3. **Launch the application**:
-   ```bash
-   run_cpu_monitor.bat
-   ```
+3. **Build the app**:
+   - Click "Build" → "Make Project"
+   - Or use the build scripts: `./gradlew assembleDebug`
 
-### Option 2: Manual Installation
+### Installation
 
-1. **Install Python dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. **Run the application**:
-   ```bash
-   python cpu_monitor1.py
-   ```
-
-## 🎯 Usage
-
-### Basic Setup
-
-1. **Launch the application**
-2. **Configure settings**:
-   - Set CPU threshold percentage (default: 15%)
-   - Set check interval in seconds (default: 5 seconds)
-   - Set startup delays as needed
-3. **Add applications to monitor**:
-   - Enter application name (e.g., "reolink")
-   - Click "Add App"
-4. **Start monitoring**:
-   - Click "Start Monitoring"
-   - The app will wait for the monitoring startup delay, then begin monitoring
-
-### Advanced Features
-
-#### CPU Threshold Duration
-- **New Feature**: CPU must stay above the threshold for a specified duration before restarting
-- Prevents unnecessary restarts from temporary CPU spikes
-- Configurable duration (default: 30 seconds)
-- Visual indicators show warning state and countdown to restart
-- Right-click context menu allows manual reset of threshold timer
-
-#### Discover Executables
-- Click "Discover Executables" to automatically find and set executable paths
-- Useful for applications that aren't in the system PATH
-
-#### Debug CPU Monitoring
-- Click "Debug CPU" to test CPU monitoring in real-time
-- Shows detailed process information and CPU usage
-
-#### Auto-Start Monitoring
-- **Automatic Launch**: Monitoring starts automatically when the app launches (after 2 seconds)
-- **Smart Detection**: Only auto-starts if there are enabled apps to monitor
-- **No Manual Start**: No need to click "Start Monitoring" - it happens automatically
-- **Configurable**: Can still manually start/stop/pause monitoring as needed
-
-#### GPU Filtering
-- **GPU Filter Factor**: Configurable setting to filter out GPU-related CPU usage
-- **Default Value**: 0.5 (50% of raw CPU reading) - More aggressive filtering
-- **Adjustable**: Lower values = more aggressive GPU filtering, Higher values = less filtering
-- **Better Accuracy**: Helps match Task Manager CPU readings more closely
-- **Example**: If raw CPU shows 20%, with factor 0.5, displayed CPU will be 10%
-
-#### Error Filtering
-- **Reolink Error Filter**: Option to filter out common Reolink app error messages from console output
-- **System-Level Filtering**: Intercepts stdout/stderr to catch messages before they reach the console
-- **Test Button**: Use "Test Filter" button to verify filtering is working correctly
-- **Note**: Filtering only works while the CPU Monitor application is running
-- Reduces console clutter while maintaining full logging in the UI
-- Configurable setting that can be enabled/disabled as needed
-
-#### Right-click Context Menu
-- Right-click on any monitored app for additional options:
-  - Set Executable Path manually
-  - Reset Threshold Timer (clears the warning state)
-  - Remove application from monitoring
-
-#### Pause/Resume Monitoring
-- Use "Pause Monitoring" to temporarily stop monitoring
-- Click "Resume Monitoring" to continue
+1. **Enable Developer Options** on your Android device
+2. **Enable USB Debugging**
+3. **Connect device** via USB
+4. **Install the app**: `./gradlew installDebug`
 
 ## ⚙️ Configuration
 
-### Settings File (`settings.json`)
-```json
-{
-  "cpu_threshold": 15.0,
-  "check_interval": 5.0,
-  "startup_delay": 3.0,
-  "monitoring_startup_delay": 10.0,
-  "cpu_threshold_duration": 30.0,
-  "filter_reolink_errors": true,
-  "gpu_filter_factor": 0.5,
-  "auto_restart_enabled": true
-}
+### Email Settings
+- **SMTP Host**: e.g., `smtp.gmail.com`
+- **Port**: Usually `587` for TLS
+- **Username**: Your email address
+- **Password**: App password (for Gmail, enable 2FA and use app password)
+- **From/To Email**: Email addresses for reports
+
+### Monitoring Settings
+- **Interval**: 1-120 minutes (1 minute recommended for debugging)
+- **Monitored App**: Enter app name (e.g., `homeassistant`) or full package name
+
+### Example Configuration
+```
+SMTP Host: smtp.gmail.com
+Port: 587
+Username: your.email@gmail.com
+Password: your-app-password
+From Email: your.email@gmail.com
+To Email: reports@yourdomain.com
+Interval: 5 minutes
+Monitored App: homeassistant
 ```
 
-### Monitored Apps File (`monitored_apps.json`)
-```json
-[
-  {
-    "name": "reolink",
-    "process_name": "Reolink.exe",
-    "status": "Active",
-    "enabled": true,
-    "last_cpu": 0.0,
-    "restart_count": 0,
-    "executable_path": "C:\\Program Files\\Reolink\\Reolink.exe"
-  }
-]
+## 📊 Email Reports
+
+The app sends detailed email reports including:
+
+```
+CPU Monitor - Regular Report
+============================
+
+SYSTEM-WIDE RESOURCES:
+=====================
+Total CPU Usage: 15.2%
+Total Memory Usage: 8.5 GB / 15.2 GB
+Total Memory Usage %: 55.9%
+
+MONITORED APPLICATION:
+=====================
+Package: io.homeassistant.companion.android
+Status: Running
+App CPU Usage: 2.3%
+App Memory Usage: 45.2 MB
+CPU History: Current: 2.3% | Avg: 1.8% | Peak: 5.2% (12 samples)
+App Memory % of Total: 0.15%
+
+Report generated at: Sep 6, 2025 11:41:37 AM
 ```
 
 ## 🔧 Troubleshooting
 
 ### Common Issues
 
-1. **CPU always shows 0%**:
-   - Use "Debug CPU" button to test monitoring
-   - Check if process names match exactly
-   - Verify applications are running
+1. **"Status: Not Running"** for known apps:
+   - Ensure the app is actually installed and running
+   - Try using the full package name instead of partial name
+   - Check that `QUERY_ALL_PACKAGES` permission is granted
 
-2. **Buttons not working**:
-   - Check console output for error messages
-   - Ensure window is properly sized (1000x800 minimum)
-   - Verify Python dependencies are installed
+2. **CPU always shows 0% or 25%**:
+   - This is normal on some Android versions due to security restrictions
+   - The app uses fallback methods for CPU detection
+   - Memory monitoring should still work correctly
 
-3. **Process not found**:
-   - Use "Discover Executables" button
-   - Check process name spelling
-   - Verify application is actually running
+3. **Email not sending**:
+   - Verify SMTP settings
+   - For Gmail: Enable 2FA and use app password
+   - Check internet connectivity
+   - Use "Test Email" button to verify settings
+
+4. **App not found in monitoring**:
+   - Use partial app names (e.g., `chrome` instead of full package name)
+   - Check the logs for detailed app detection information
+   - Ensure the app is installed and has been run at least once
 
 ### Debug Mode
-
-The application includes comprehensive debugging:
-- Console output for all operations
-- Detailed process detection logging
-- Error handling with fallback mechanisms
-
-## 📁 File Structure
-
-```
-cpu_monitor1/
-├── cpu_monitor1.py            # Main application
-├── requirements.txt            # Python dependencies
-├── install.bat                # Windows installer
-├── run_cpu_monitor.bat        # Windows launcher
-├── run_cpu_monitor.ps1        # PowerShell launcher
-├── settings.json              # Application settings
-├── monitored_apps.json        # Monitored applications
-├── cpu_monitor.log            # Application log file
-└── README.md                  # This file
-```
-
-## 🆚 Version History
-
-### v2.0 (Enhanced)
-- **Fixed**: NoneType errors in process detection
-- **Added**: Monitoring startup delay for CPU normalization
-- **Enhanced**: Process detection with multiple fallback strategies
-- **Improved**: UI layout and visibility
-- **Added**: Comprehensive debugging and logging
-- **Enhanced**: Error handling and recovery
-
-### v1.0 (Original)
-- Basic CPU monitoring
-- Simple app restart functionality
-- Basic UI
+- Use **1-minute intervals** for rapid testing
+- Check Android Studio Logcat for detailed logs
+- Look for "SystemMonitor" and "MonitorService" tags
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create a feature branch: `git checkout -b feature-name`
+3. Commit changes: `git commit -am 'Add feature'`
+4. Push to branch: `git push origin feature-name`
+5. Submit a Pull Request
 
 ## 📄 License
 
@@ -257,18 +171,18 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- Built with Python and tkinter
-- Uses psutil for process monitoring
-- Enhanced with modern UI design principles
-- Comprehensive error handling and debugging
+- Built with Android Studio and Java
+- Uses JavaMail for email functionality
+- Inspired by the need for reliable system monitoring on Android devices
 
 ## 📞 Support
 
-If you encounter any issues or have questions:
+If you encounter issues or have questions:
 1. Check the troubleshooting section above
-2. Review the console output for error messages
+2. Review the Android Studio Logcat output
 3. Open an issue on GitHub with detailed information
+4. Include device model, Android version, and error logs
 
 ---
 
-**Happy Monitoring! 🚀**
+**Note**: This app requires appropriate permissions and may not work on all Android devices due to manufacturer-specific restrictions on system monitoring.
